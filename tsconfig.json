@@ -1,0 +1,10 @@
+{
+  "extends": "@strapi/typescript-utils/tsconfigs/server.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "rootDir": ".",
+    "ignoreDeprecations": "5.0"
+  },
+  "include": ["./src", "./config", "types/**/*.d.ts"],
+  "exclude": ["node_modules", "build", "dist", ".cache", ".tmp", "public"]
+}

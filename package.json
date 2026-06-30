@@ -7,24 +7,32 @@
     "build": "strapi build",
     "console": "strapi console",
     "deploy": "strapi deploy",
-    "dev": "strapi develop",
-    "develop": "strapi develop",
+    "dev": "node scripts/dev.js",
+    "develop": "node scripts/dev.js",
     "start": "strapi start",
     "strapi": "strapi",
+    "ts:generate-types": "strapi ts:generate-types",
     "upgrade": "npx @strapi/upgrade latest",
-    "upgrade:dry": "npx @strapi/upgrade latest --dry"
+    "upgrade:dry": "npx @strapi/upgrade latest --dry",
+    "lint": "biome lint ./src ./config",
+    "format": "biome format --write ./src ./config",
+    "check": "biome check --apply ./src ./config"
   },
   "dependencies": {
-    "@strapi/plugin-cloud": "5.13.0",
-    "@strapi/plugin-users-permissions": "5.13.0",
-    "@strapi/strapi": "5.13.0",
+    "@strapi/plugin-cloud": "5.48.1",
+    "@strapi/plugin-users-permissions": "5.48.1",
+    "@strapi/strapi": "5.48.1",
     "better-sqlite3": "11.3.0",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-router-dom": "^6.0.0",
-    "styled-components": "^6.0.0"
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.30.4",
+    "styled-components": "^6.4.2"
   },
-  "devDependencies": {},
+  "devDependencies": {
+    "@biomejs/biome": "^1.9.4",
+    "@strapi/typescript-utils": "^5.48.1",
+    "typescript": "^5.7.3"
+  },
   "engines": {
     "node": ">=18.0.0 <=22.x.x",
     "npm": ">=6.0.0"
@@ -32,5 +40,15 @@
   "strapi": {
     "uuid": "cf70b88f-45fc-473d-903d-9d71e5678126",
     "installId": "f50e5ef76d32da6e220c9774fefd96ccfa9ad656e5b3a94d4cdf5452e783ba5e"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "esbuild@0.27.7": true,
+    "esbuild@0.21.5": true,
+    "sharp@0.33.5": true,
+    "@swc/core@1.15.41": true,
+    "better-sqlite3@11.3.0": true,
+    "core-js-pure@3.49.0": true,
+    "@biomejs/biome@1.9.4": true
   }
 }
